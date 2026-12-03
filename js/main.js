@@ -463,6 +463,21 @@ function tegel(getal, eenheid, uitleg) {
   return '<div class="tegel"><b>' + getal + '</b><span>' + eenheid + '</span><small>' + uitleg + '</small></div>';
 }
 function komma(x) { return x.toFixed(1).replace('.', ','); }
+var KOPIEER = '<button type="button" class="kopieer">Kopieer boodschappenlijstje</button>';
+document.addEventListener('click', function (e) {
+  var k = e.target.closest && e.target.closest('.kopieer');
+  if (!k) return;
+  var calc = k.closest('.calc'), titel = calc.dataset.soort === 'trouw' ? 'Receptie na de trouw' : (calc.querySelector('h3') || {}).textContent;
+  var gasten = calc.querySelector('input[type=number]').value;
+  var regels = [].map.call(k.parentNode.querySelectorAll('.tegel'), function (t) {
+    return '- ' + t.querySelector('b').textContent + ' ' + t.querySelector('span').textContent + ' ' + t.querySelector('small').textContent;
+  });
+  var tekst = 'Drank voor ' + (titel || 'je feest') + ' (' + gasten + ' gasten)\n' + regels.join('\n') + '\nBerekend op barcarts.be/drankcalculator';
+  var klaar = function () { k.textContent = 'Gekopieerd!'; setTimeout(function () { k.textContent = 'Kopieer boodschappenlijstje'; }, 2000); };
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(tekst).then(klaar, function () { window.prompt('Kopieer dit lijstje:', tekst); });
+  else window.prompt('Kopieer dit lijstje:', tekst);
+  meet('calculator_kopieer', { calculator: calc.dataset.soort });
+});
 function initCalculators() {
   document.querySelectorAll('.calc').forEach(function (c) {
     if (c.dataset.soort === 'trouw') { initTrouwCalc(c); return; }
@@ -486,7 +501,7 @@ function initCalculators() {
         tegels.push(tegel(Math.ceil(likeur / 0.7), 'flessen', naam + ' (70 cl)'), tegel(Math.ceil(pros / 0.75), 'flessen', 'prosecco (75 cl)'), tegel(komma(water), 'liter', 'spuitwater'));
         knopTekst = 'Vraag je ' + naam + ' bar aan'; barWaarde = naam + ' bar cart';
       }
-      uit.innerHTML = '<div class="tegels">' + tegels.join('') + '</div><a class="knop knop--groen" href="/?bar=' + encodeURIComponent(barWaarde) + '#formulier">' + knopTekst + '</a>';
+      uit.innerHTML = '<div class="tegels">' + tegels.join('') + '</div>' + KOPIEER + '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent(barWaarde) + '#formulier">' + knopTekst + '</a>';
       uit.style.display = ''; uit.classList.add('zichtbaar');
       meet('calculator_calculate', { calculator: soort });
     });
@@ -513,7 +528,7 @@ function initTrouwCalc(c) {
     uit.innerHTML = '<div class="tegels">' +
       tegel(bubbels, 'flessen', 'bubbels (75 cl), ' + Math.ceil(bubbels / 6) + ' dozen') +
       tegel(sap, bfl(sap), 'fruitsap (1,5 L)') + tegel(plat, bfl(plat), 'plat water (1,5 L)') + tegel(bruis, bfl(bruis), 'bruiswater (1,5 L)') +
-      tegel(flutes, 'flûtes', 'bubbels en fruitsap') + tegel(waterglazen, 'glazen', 'voor water') + '</div>' +
+      tegel(flutes, 'flûtes', 'bubbels en fruitsap') + tegel(waterglazen, 'glazen', 'voor water') + '</div>' + KOPIEER +
       '<p class="klein">Tip: vraag je drankleverancier of je ongeopende flessen mag terugbrengen.</p>' +
       '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Trouwreceptie met bediening') + '#formulier">Vraag je offerte op maat aan</a>';
     uit.style.display = ''; uit.classList.add('zichtbaar');
