@@ -167,7 +167,6 @@ document.addEventListener('DOMContentLoaded', function () {
   initBrochure();
   initOfferte();
   initCalculators();
-  initSchenk();
   initBarPopup();
   initVoorNa();
 });
@@ -523,16 +522,6 @@ function initTrouwCalc(c) {
 }
 
 
-/* ===== Schenkend glas: start als het in beeld komt ===== */
-function initSchenk() {
-  var g = document.querySelector('.schenk-glas');
-  if (!g) return;
-  if (!('IntersectionObserver' in window)) { g.classList.add('speel'); return; }
-  var io = new IntersectionObserver(function (e) {
-    if (e[0].isIntersecting) { g.classList.add('speel'); io.disconnect(); }
-  }, { threshold: 0.5 });
-  io.observe(g);
-}
 
 /* ===== Bars: miniaturen die als popup openen ===== */
 function initBarPopup() {

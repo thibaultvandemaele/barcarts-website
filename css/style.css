@@ -324,24 +324,6 @@ body.bar-open .bar-overlay{display:block}
 .klanten-rij img{height:40px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
 .klanten-rij a:hover img{filter:none;opacity:1}
 @media (prefers-reduced-motion:reduce){.klanten-rij{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.klanten-rij li[aria-hidden]{display:none}}
-/* Schenkend glas */
-.schenk-rij{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
-.schenk-glas{width:200px;height:260px;flex-shrink:0}
-.schenk-glas .glas{fill:none;stroke:var(--groen-diep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.schenk-glas .straal{stroke:var(--goud);stroke-width:4;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150}
-.schenk-glas .vloeistof{fill:var(--goud);transform:translateY(80px)}
-.schenk-glas .schuim{fill:#fff8d6;transform:translateY(80px)}
-.schenk-glas .bel{fill:#fff;opacity:0}
-.schenk-glas.speel .straal{animation:straal 3s ease-in-out forwards}
-.schenk-glas.speel .vloeistof,.schenk-glas.speel .schuim{animation:vul 2.4s .5s cubic-bezier(.3,.6,.4,1) forwards}
-.schenk-glas.speel .bel{animation:bel 2.2s 2.8s ease-in infinite}
-.schenk-glas.speel .b2{animation-delay:3.3s}.schenk-glas.speel .b3{animation-delay:3.7s}
-.schenk-glas.speel .b4{animation-delay:4.1s}.schenk-glas.speel .b5{animation-delay:3.1s}.schenk-glas.speel .b6{animation-delay:4.5s}
-@keyframes straal{0%{stroke-dashoffset:150}20%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:-150}}
-@keyframes vul{to{transform:translateY(4px)}}
-@keyframes bel{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-48px)}}
-@media (prefers-reduced-motion:reduce){.schenk-glas .vloeistof,.schenk-glas .schuim{transform:translateY(4px)}.schenk-glas .straal{display:none}.schenk-glas.speel *{animation:none!important}}
-@media (max-width:700px){.schenk-rij{gap:20px;text-align:center}.schenk-glas{width:150px;height:195px}}
 .schenk .knop{margin-top:20px}
 .bar.open .bar-prijs{right:auto;left:12px}
 .bar.open .bar-badge{display:none}
@@ -359,3 +341,19 @@ body.bar-open .bar-overlay{display:block}
 .voorna-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 16px}
 .voorna-tabs button{font:inherit;font-size:14.5px;font-weight:700;padding:9px 16px;border-radius:999px;border:1.5px solid #b9c5bd;background:#fff;color:var(--groen-diep);cursor:pointer}
 .voorna-tabs button.actief{background:var(--groen);border-color:var(--groen);color:#fff}
+/* Werking compact op gsm */
+@media (max-width:700px){
+#werking{padding-top:44px;padding-bottom:44px}
+#werking .kop{margin-bottom:20px}
+#werking .stappen{grid-template-columns:1fr 1fr;gap:18px 14px}
+#werking .stap{gap:4px}
+#werking .stap b{font-size:32px}
+#werking .stap h3{font-size:16.5px;line-height:1.25}
+#werking .stap p{font-size:14px;line-height:1.45}
+}
+.schenk-rij{display:block;text-align:center;max-width:720px;margin:0 auto}
+.schenk-rij .intro{margin-left:auto;margin-right:auto}
+/* Menu: alles op één regel */
+@media (min-width:961px){.menu a,.logo small{white-space:nowrap}}
+@media (min-width:961px) and (max-width:1240px){.menu{gap:16px}.menu a{font-size:14px}.menu a.knop{padding-left:16px;padding-right:16px}}
+@media (min-width:961px) and (max-width:1080px){.logo b{font-size:24px}.menu{gap:12px}.menu a{font-size:13.5px}}
