@@ -84,13 +84,31 @@
       <h2 id="tips-titel">Praktisch</h2>
       <ul class="lijst-vink">
         <li>Champagne bar of Aperol bar: allebei mooi op de trouwfoto's</li>
-        <li>Je voorziet zelf de drank, wij geven graag advies over hoeveelheden (zie onze <a href="/drankcalculator/">drankcalculator</a>)</li>
+        <li>Je voorziet zelf de drank, wij geven graag advies over hoeveelheden (zie de <a href="#drankcalculator">drankcalculator</a> hieronder)</li>
         <li>Op een openbaar plein heb je soms toestemming van de gemeente nodig: vraag dat tijdig na</li>
         <li>Reserveer op tijd, zeker voor een trouw in de zomermaanden</li>
       </ul>
       <p style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px"><a class="knop knop--lijn" href="/champagne-bar-huren/">Champagne bar</a><a class="knop knop--lijn" href="/aperol-bar-huren/">Aperol bar</a></p>
     </div>
     <img src="/img/champagne-bar-receptie-buiten.jpg" alt="Gast neemt een champagneglas van de bar cart op een receptie in openlucht" loading="lazy" width="900" height="1122">
+  </div>
+</section>
+
+<section class="sectie" id="drankcalculator" aria-labelledby="calc-titel">
+  <div class="wrap">
+    <div class="kop"><p class="boventitel">Drankcalculator</p><h2 id="calc-titel">Hoeveel drank voor jullie receptie?</h2>
+      <p class="intro">Bij een receptie na de ceremonie drinken gasten anders dan op een feest: een toost bij het buitenkomen, daarna nog een glas. Deze calculator rekent daarmee.</p></div>
+    <div class="calcs" style="max-width:520px;margin:0 auto;grid-template-columns:1fr">
+      <div class="calc" data-soort="trouw">
+  <h3>Receptie na de trouw</h3>
+  <label for="g-trouw">Aantal gasten</label><input type="number" id="g-trouw" min="1" value="80" inputmode="numeric">
+  <label for="d-trouw">Duur van de receptie</label><select id="d-trouw"><option value="0.5">½ uur</option><option value="1" selected>1 uur</option><option value="1.5">1½ uur</option><option value="2">2 uur</option><option value="2.5">2½ uur</option><option value="3">3 uur</option></select>
+  <label for="m-trouw">Moment en weer</label><select id="m-trouw"><option value="1" selected>Voormiddag of fris weer</option><option value="1.25">Namiddag of warm weer</option></select>
+  <p class="klein">Voor een receptie aan de kerk of het gemeentehuis met bubbels, fruitsap en water. Gebaseerd op het echte verbruik bij onze trouwrecepties, met 10% marge.</p>
+  <button type="button" class="knop knop--groen">Bereken</button>
+  <div class="resultaat" aria-live="polite"></div>
+</div>
+    </div>
   </div>
 </section>
 

@@ -444,6 +444,7 @@ function initOfferte() {
 /* ===== Drankcalculator ===== */
 function initCalculators() {
   document.querySelectorAll('.calc').forEach(function (c) {
+    if (c.dataset.soort === 'trouw') { initTrouwCalc(c); return; }
     var sel = c.querySelector('select');
     for (var i = 1; i <= 5; i += 0.5) {
       var o = document.createElement('option'); o.value = i; o.textContent = String(i).replace('.', ',');
@@ -471,5 +472,34 @@ function initCalculators() {
       uit.innerHTML = html; uit.style.display = 'block';
       meet('calculator_calculate', { calculator: soort });
     });
+  });
+}
+
+/* Receptie na de trouw (kerk / gemeentehuis): gebaseerd op gemeten verbruik
+   (50 gasten, 2 uur, voormiddag: 16 fl. bubbels, 4,5 L fruitsap, 5,25 L water, 60 flûtes, 20 waterglazen).
+   Het eerste uur weegt zwaarder (toost), daarna zakt het verbruik. */
+function initTrouwCalc(c) {
+  c.querySelector('.knop').addEventListener('click', function () {
+    var g = +c.querySelector('input[type=number]').value, uit = c.querySelector('.resultaat'),
+        sels = c.querySelectorAll('select'), u = +sels[0].value, warm = +sels[1].value;
+    if (!g) { uit.style.display = 'block'; uit.textContent = 'Vul het aantal gasten in.'; return; }
+    // glazen bubbels per persoon: 1,2 in het eerste uur, daarna 0,8 per uur
+    var pp = u <= 1 ? 0.6 + 0.6 * u : 1.2 + 0.8 * (u - 1), f = warm * 1.1; // incl. 10% marge
+    var bubbelsL = g * pp * 0.12 * f, schaal = pp / 2;
+    var sapL = g * 0.09 * schaal * f, waterL = g * 0.105 * schaal * f;
+    var fles = function (l, inhoud) { return Math.max(1, Math.ceil(l / inhoud)); };
+    var fl = function (n) { return '<strong>' + n + (n === 1 ? ' fles' : ' flessen') + '</strong>'; };
+    var per6 = function (n) { return Math.ceil(n / 6) * 6; };
+    var bubbels = fles(bubbelsL, 0.75);
+    var flutes = per6(g * (1.2 + Math.max(0, u - 2) * 0.2)), waterglazen = per6(g * 0.4);
+    var html = 'Bubbels (cava, prosecco of champagne): <strong>' + bubbels + ' flessen</strong> van 75 cl (' + Math.ceil(bubbels / 6) + ' dozen van 6)<br>' +
+      'Fruitsap: ' + fl(fles(sapL, 1.5)) + ' van 1,5 L<br>' +
+      'Plat water: ' + fl(fles(waterL * 0.75, 1.5)) + ' van 1,5 L<br>' +
+      'Bruiswater: ' + fl(fles(waterL * 0.25, 1.5)) + ' van 1,5 L<br>' +
+      'Glazen: <strong>' + flutes + ' flûtes</strong> (bubbels en fruitsap) en <strong>' + waterglazen + ' waterglazen</strong>' +
+      '<br><span class="klein">Tip: vraag je drankleverancier of je ongeopende flessen mag terugbrengen.</span>' +
+      '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Champagne bar cart') + '#formulier">Vraag je offerte op maat aan</a>';
+    uit.innerHTML = html; uit.style.display = 'block';
+    meet('calculator_calculate', { calculator: 'trouw' });
   });
 }
