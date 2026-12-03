@@ -367,3 +367,10 @@ body.bar-open .bar-overlay{display:block}
 .fotogrid .clip{height:320px;aspect-ratio:auto}
 .clip--los{max-width:360px}
 @media (max-width:600px){.clips{gap:8px}.clips .clip{border-radius:10px}}
+.clips{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1100px}
+.clips figure{margin:0}
+.clips figcaption{font-size:13.5px;font-weight:700;color:var(--groen-diep);text-align:center;margin-top:8px}
+@media (max-width:700px){.clips{grid-template-columns:repeat(2,minmax(0,1fr))}.clips figcaption{font-size:12.5px}}
+.verhaal{align-items:center}
+.verhaal>.clip{flex:0 0 300px;max-width:300px}
+@media (max-width:700px){.verhaal>.clip{flex-basis:100%;max-width:280px;margin:0 auto}}
