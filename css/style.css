@@ -282,18 +282,25 @@ behold-widget{display:block;min-height:360px}
 
 .glazen-optie input,.glazen-optie select{width:100%}
 
-/* Bars: 5 miniaturen naast elkaar, klik = popup */
-.bars--vol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);max-width:1500px;margin:0 auto;padding:0 clamp(10px,2vw,24px)}
-.bars--vol .bar:not(.open){cursor:pointer;transition:transform .2s,box-shadow .2s}
-.bars--vol .bar:not(.open):hover,.bars--vol .bar:not(.open):focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(6,61,34,.14)}
-.bars--vol .bar:not(.open) .bar-media{height:auto;aspect-ratio:3/4}
-.bars--vol .bar:not(.open) .bar-tekst>p,.bars--vol .bar:not(.open) .bar-tekst>ul,.bars--vol .bar:not(.open) .bar-links,
+/* Bars: tegels zoals een Instagram-grid, klik = popup */
+.bars--vol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(6px,1.2vw,16px);max-width:1500px;margin:0 auto;padding:0 clamp(10px,2vw,24px)}
+@media (max-width:699px){.bars--vol{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.bars--vol .bar:not(.open){position:relative;aspect-ratio:4/5;border:0;border-radius:clamp(8px,1vw,14px);cursor:pointer;display:block}
+.bars--vol .bar:not(.open) .bar-media{position:absolute;inset:0;height:auto;aspect-ratio:auto}
+.bars--vol .bar:not(.open) .bar-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.bars--vol .bar:not(.open):hover .bar-media img.aan{transform:scale(1.04)}
+.bars--vol .bar:not(.open) .bar-tekst{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:clamp(8px,1.4vw,20px);gap:4px;color:#fff;background:linear-gradient(to top,rgba(6,30,17,.85) 0%,rgba(6,30,17,.55) 55%,transparent 100%);pointer-events:none}
+.bars--vol .bar:not(.open) .bar-tekst h3{color:#fff;font-size:clamp(14px,1.9vw,28px);line-height:1.1}
+.bars--vol .bar:not(.open) .bar-tekst>p{color:rgba(255,255,255,.88);font-size:14px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bars--vol .bar:not(.open) .bar-tekst::after{content:"Bekijk \2192";font-size:clamp(11px,1vw,14px);font-weight:700;color:var(--goud)}
+.bars--vol .bar:not(.open) .bar-tekst>ul,.bars--vol .bar:not(.open) .bar-links,
 .bars--vol .bar:not(.open) .foto-knop,.bars--vol .bar:not(.open) .foto-teller,.bar:not(.open) .bar-sluit{display:none}
-.bars--vol .bar:not(.open) .bar-tekst{padding:clamp(8px,1.2vw,18px);gap:4px}
-.bars--vol .bar:not(.open) .bar-tekst h3{font-size:clamp(13px,1.8vw,26px);line-height:1.15}
-.bars--vol .bar:not(.open) .bar-tekst::after{content:"Bekijk \2192";font-size:clamp(11px,1vw,14px);font-weight:700;color:var(--groen)}
+.bars--vol .bar:not(.open)::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(6,30,17,0);transition:background .25s;pointer-events:none}
+.bars--vol .bar:not(.open):hover::before,.bars--vol .bar:not(.open):focus-visible::before{background:rgba(6,30,17,.18)}
 .bars--vol .bar:not(.open) .bar-prijs{font-size:clamp(10px,1vw,14px);padding:clamp(3px,.4vw,6px) clamp(6px,.8vw,11px);top:clamp(5px,.8vw,12px);right:clamp(5px,.8vw,12px)}
-@media (max-width:900px){.bars--vol .bar:not(.open) .bar-badge{display:none}}
+.bars--vol .bar:not(.open) .bar-badge{font-size:clamp(9px,.85vw,12px);top:clamp(5px,.8vw,12px);left:clamp(5px,.8vw,12px)}
+@media (max-width:1100px){.bars--vol .bar:not(.open) .bar-tekst>p{display:none}.bars--vol .bar:not(.open) .bar-badge{display:none}}
+@media (max-width:699px){.bars--vol .bar:not(.open) .bar-tekst h3{font-size:14px}}
 .bar-plek{visibility:hidden}
 .bar-overlay{position:fixed;inset:0;background:rgba(10,25,16,.6);z-index:1000;display:none}
 body.bar-open{overflow:hidden}
@@ -338,4 +345,4 @@ body.bar-open .bar-overlay{display:block}
 .schenk .knop{margin-top:20px}
 .bar.open .bar-prijs{right:auto;left:12px}
 .bar.open .bar-badge{display:none}
-@media (max-width:600px){.bars--vol .bar:not(.open) .bar-prijs{display:none}.bars--vol .bar:not(.open) .bar-tekst h3{font-size:12.5px;overflow-wrap:anywhere}.bars--vol .bar:not(.open) .bar-tekst{padding:7px 6px 8px}.bars--vol .bar:not(.open) .bar-tekst::after{font-size:11px}}
+@media (max-width:699px){.bars--vol .bar:not(.open) .bar-prijs{display:none}}
