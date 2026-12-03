@@ -169,6 +169,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initCalculators();
   initSchenk();
   initBarPopup();
+  initVoorNa();
 });
 
 /* ===== Lightbox ===== */
@@ -572,5 +573,16 @@ function initBarPopup() {
   overlay.addEventListener('click', sluit);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && open && !(lb && lb.classList.contains('open'))) sluit();
+  });
+}
+
+/* ===== Voor/na-schuifbalk ===== */
+function initVoorNa() {
+  document.querySelectorAll('.voorna').forEach(function (v) {
+    var r = v.querySelector('input'), eerste = true;
+    r.addEventListener('input', function () {
+      v.style.setProperty('--pos', r.value + '%');
+      if (eerste) { eerste = false; meet('voorna_gebruikt'); }
+    });
   });
 }
