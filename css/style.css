@@ -264,7 +264,7 @@ p{margin:0}
 .modal-inhoud input{width:100%;padding:12px;border:1px solid #b9c5bd;border-radius:10px;font:inherit;font-size:16px;margin-top:5px}
 .modal-inhoud .knop{width:100%;margin-top:18px}
 .sluit{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:26px;cursor:pointer;color:var(--inkt)}
-.lightbox{display:none;position:fixed;inset:0;background:rgba(8,20,13,.94);z-index:300;align-items:center;justify-content:center}
+.lightbox{display:none;position:fixed;inset:0;background:rgba(8,20,13,.94);z-index:1100;align-items:center;justify-content:center}
 .lightbox.open{display:flex}
 .lightbox img{max-width:92vw;max-height:86vh;border-radius:12px;object-fit:contain}
 .lightbox button{position:absolute;border:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff;width:48px;height:48px;font-size:26px;cursor:pointer}
@@ -282,20 +282,34 @@ behold-widget{display:block;min-height:360px}
 
 .glazen-optie input,.glazen-optie select{width:100%}
 
-/* Bars: zoveel mogelijk naast elkaar over de volle breedte, rest gecentreerd eronder */
-.bars--vol{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:0 24px;max-width:1760px;margin:0 auto}
-.bars--vol .bar{flex:0 0 100%}
-.bars--vol .bar-media{height:340px}
-@media (min-width:560px){.bars--vol .bar{flex-basis:calc((100% - 20px)/2)}}
-@media (min-width:880px){.bars--vol .bar{flex-basis:calc((100% - 40px)/3)}}
-@media (min-width:1200px){.bars--vol .bar{flex-basis:calc((100% - 80px)/5)}.bars--vol .bar-media{height:clamp(300px,21vw,400px)}
-.bars--vol .bar-tekst{padding:20px}.bars--vol .bar-tekst h3{font-size:25px}.bars--vol .bar-tekst p,.bars--vol .bar-tekst ul{font-size:14.5px}}
-@media (max-width:559px){.bars--vol{padding:0 20px}}
+/* Bars: 5 miniaturen naast elkaar, klik = popup */
+.bars--vol{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);max-width:1500px;margin:0 auto;padding:0 clamp(10px,2vw,24px)}
+.bars--vol .bar:not(.open){cursor:pointer;transition:transform .2s,box-shadow .2s}
+.bars--vol .bar:not(.open):hover,.bars--vol .bar:not(.open):focus-visible{transform:translateY(-4px);box-shadow:0 12px 28px rgba(6,61,34,.14)}
+.bars--vol .bar:not(.open) .bar-media{height:auto;aspect-ratio:3/4}
+.bars--vol .bar:not(.open) .bar-tekst>p,.bars--vol .bar:not(.open) .bar-tekst>ul,.bars--vol .bar:not(.open) .bar-links,
+.bars--vol .bar:not(.open) .foto-knop,.bars--vol .bar:not(.open) .foto-teller,.bar:not(.open) .bar-sluit{display:none}
+.bars--vol .bar:not(.open) .bar-tekst{padding:clamp(8px,1.2vw,18px);gap:4px}
+.bars--vol .bar:not(.open) .bar-tekst h3{font-size:clamp(13px,1.8vw,26px);line-height:1.15}
+.bars--vol .bar:not(.open) .bar-tekst::after{content:"Bekijk \2192";font-size:clamp(11px,1vw,14px);font-weight:700;color:var(--groen)}
+.bars--vol .bar:not(.open) .bar-prijs{font-size:clamp(10px,1vw,14px);padding:clamp(3px,.4vw,6px) clamp(6px,.8vw,11px);top:clamp(5px,.8vw,12px);right:clamp(5px,.8vw,12px)}
+@media (max-width:900px){.bars--vol .bar:not(.open) .bar-badge{display:none}}
+.bar-plek{visibility:hidden}
+.bar-overlay{position:fixed;inset:0;background:rgba(10,25,16,.6);z-index:1000;display:none}
+body.bar-open{overflow:hidden}
+body.bar-open .bar-overlay{display:block}
+.bar.open{position:fixed;z-index:1001;top:50%;left:50%;transform:translate(-50%,-50%);width:min(1000px,94vw);max-height:90vh;flex-direction:row;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:popin .2s ease-out}
+.bar.open .bar-media{width:48%;height:auto;min-height:min(580px,80vh);flex-shrink:0}
+.bar.open .bar-tekst{overflow-y:auto;padding:34px 34px 28px}
+.bar-sluit{position:absolute;top:12px;right:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;background:#fff;color:var(--inkt);font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+@keyframes popin{from{opacity:0;transform:translate(-50%,-47%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (max-width:700px){.bar.open{flex-direction:column;overflow-y:auto;max-height:92vh}.bar.open .bar-media{width:100%;min-height:0;height:46vh}.bar.open .bar-tekst{overflow:visible;padding:22px}}
+@media (prefers-reduced-motion:reduce){.bar.open{animation:none}}
 /* Klanten: bewegende band */
 .klanten{padding:30px 0 34px;border-bottom:1px solid #e6e9e2;overflow:hidden}
 .klanten .boventitel{text-align:center}
 .klanten-band{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.klanten-rij{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content;animation:zweef 32s linear infinite}
+.klanten-rij{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content;animation:zweef 45s linear infinite}
 .klanten-band:hover .klanten-rij{animation-play-state:paused}
 .klanten-rij li{padding:0 44px;display:flex;align-items:center;height:56px}
 .klanten-rij a,.klanten-rij span{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:600;color:var(--groen-diep);text-decoration:none;white-space:nowrap;opacity:.8;transition:opacity .2s}
@@ -322,3 +336,6 @@ behold-widget{display:block;min-height:360px}
 @media (prefers-reduced-motion:reduce){.schenk-glas .vloeistof,.schenk-glas .schuim{transform:translateY(4px)}.schenk-glas .straal{display:none}.schenk-glas.speel *{animation:none!important}}
 @media (max-width:700px){.schenk-rij{gap:20px;text-align:center}.schenk-glas{width:150px;height:195px}}
 .schenk .knop{margin-top:20px}
+.bar.open .bar-prijs{right:auto;left:12px}
+.bar.open .bar-badge{display:none}
+@media (max-width:600px){.bars--vol .bar:not(.open) .bar-prijs{display:none}.bars--vol .bar:not(.open) .bar-tekst h3{font-size:12.5px;overflow-wrap:anywhere}.bars--vol .bar:not(.open) .bar-tekst{padding:7px 6px 8px}.bars--vol .bar:not(.open) .bar-tekst::after{font-size:11px}}

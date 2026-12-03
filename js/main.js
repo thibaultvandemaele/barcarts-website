@@ -168,6 +168,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initOfferte();
   initCalculators();
   initSchenk();
+  initBarPopup();
 });
 
 /* ===== Lightbox ===== */
@@ -530,4 +531,46 @@ function initSchenk() {
     if (e[0].isIntersecting) { g.classList.add('speel'); io.disconnect(); }
   }, { threshold: 0.5 });
   io.observe(g);
+}
+
+/* ===== Bars: miniaturen die als popup openen ===== */
+function initBarPopup() {
+  var grid = document.querySelector('.bars--vol');
+  if (!grid) return;
+  var overlay = document.createElement('div'); overlay.className = 'bar-overlay'; document.body.appendChild(overlay);
+  var open = null, plek = null, terug = true;
+  function sluit() {
+    if (!open) return;
+    var a = open; open = null;
+    a.classList.remove('open'); plek.remove(); document.body.classList.remove('bar-open');
+    a.setAttribute('tabindex', '0'); a.setAttribute('role', 'button');
+    if (terug) a.focus({ preventScroll: true });
+  }
+  function toon(bar) {
+    terug = true; plek = document.createElement('div'); plek.className = 'bar-plek';
+    bar.parentNode.insertBefore(plek, bar);
+    bar.classList.add('open'); bar.removeAttribute('role'); bar.removeAttribute('tabindex');
+    document.body.classList.add('bar-open'); open = bar;
+    bar.querySelector('.bar-sluit').focus({ preventScroll: true });
+    meet('bar_popup', { bar: bar.id });
+  }
+  grid.querySelectorAll('.bar').forEach(function (bar) {
+    var naam = bar.querySelector('h3').textContent;
+    bar.setAttribute('tabindex', '0'); bar.setAttribute('role', 'button'); bar.setAttribute('aria-label', 'Bekijk de ' + naam);
+    var x = document.createElement('button'); x.type = 'button'; x.className = 'bar-sluit'; x.setAttribute('aria-label', 'Sluiten'); x.innerHTML = '&times;';
+    x.addEventListener('click', function (e) { e.stopPropagation(); sluit(); });
+    bar.insertBefore(x, bar.firstChild);
+    bar.addEventListener('click', function (e) {
+      if (bar.classList.contains('open')) return;
+      e.preventDefault(); e.stopPropagation(); toon(bar);
+    }, true);
+    bar.addEventListener('keydown', function (e) {
+      if (!bar.classList.contains('open') && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toon(bar); }
+    });
+    bar.querySelectorAll('.bar-links a').forEach(function (a) { a.addEventListener('click', function () { terug = false; sluit(); }); });
+  });
+  overlay.addEventListener('click', sluit);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && open && !(lb && lb.classList.contains('open'))) sluit();
+  });
 }
