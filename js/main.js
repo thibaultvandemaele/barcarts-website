@@ -468,8 +468,8 @@ function initCalculators() {
           'Spuitwater: ' + water.toFixed(1).replace('.', ',') + ' L';
         knopTekst = 'Vraag je ' + naam + ' bar aan'; barWaarde = naam + ' bar cart';
       }
-      html += '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent(barWaarde) + '#formulier">' + knopTekst + '</a>';
-      uit.innerHTML = html; uit.style.display = 'block';
+      uit.innerHTML = '<div class="res-tekst">' + html + '</div><a class="knop knop--groen" href="/?bar=' + encodeURIComponent(barWaarde) + '#formulier">' + knopTekst + '</a>';
+      uit.style.display = ''; uit.classList.add('zichtbaar');
       meet('calculator_calculate', { calculator: soort });
     });
   });

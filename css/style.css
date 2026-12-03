@@ -102,6 +102,21 @@ p{margin:0}
 .bar-tekst ul{margin:0;padding:12px 12px 12px 30px;background:var(--mint);border-radius:12px;font-size:15px;color:var(--inkt)}
 .bar-links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .bar-links a{font-weight:700;font-size:15px}
+/* Bars: 2 uitgelicht bovenaan, 3 kleiner eronder */
+@media (min-width:1000px){
+.bars{grid-template-columns:repeat(6,1fr)}
+.bar{grid-column:span 2}
+.bar:nth-child(-n+2){grid-column:span 3}
+.bar:nth-child(-n+2) .bar-media{height:440px}
+.bar:nth-child(n+3) .bar-media{height:300px}
+.bar:nth-child(n+3) .bar-tekst h3{font-size:27px}
+}
+@media (min-width:700px) and (max-width:999px){
+.bars{grid-template-columns:repeat(2,1fr)}
+.bar:nth-child(5){grid-column:1/-1;flex-direction:row}
+.bar:nth-child(5) .bar-media{width:50%;height:auto;min-height:360px;flex-shrink:0}
+}
+@media (max-width:699px){.bars{grid-template-columns:1fr}}
 .specs{margin-top:28px;font-size:15px;color:var(--grijs)}
 
 /* Stappen */
@@ -209,7 +224,17 @@ p{margin:0}
 .marge input{width:20px;height:20px;margin:0;accent-color:var(--groen)}
 .calc .knop{margin-top:14px}
 .resultaat{display:none;background:var(--mint);border-radius:12px;padding:14px;margin-top:14px;font-size:15.5px}
+.resultaat.zichtbaar{display:block}
 .resultaat .knop{margin-top:12px;width:100%}
+/* Calculator met resultaat rechts (champagne- en Aperol-pagina) */
+.calcs--naast{max-width:900px}
+.calcs--naast .resultaat{display:block}
+@media (min-width:760px){
+.calcs--naast .calc{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;row-gap:6px;align-items:start}
+.calcs--naast .calc>*{grid-column:1}
+.calcs--naast .calc>.resultaat{grid-column:2;grid-row:1/span 8;align-self:stretch;margin-top:0;font-size:18px;line-height:1.7;padding:28px;display:flex;flex-direction:column;justify-content:center}
+.calcs--naast .resultaat .knop{margin-top:20px}
+}
 
 /* Voorwaarden */
 .tekst{max-width:820px;background:#fff;border-radius:24px;padding:36px}
