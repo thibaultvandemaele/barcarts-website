@@ -588,3 +588,19 @@ function initVoorNa() {
     });
   });
 }
+
+/* ===== Filmpjes: enkel afspelen als ze in beeld zijn ===== */
+(function () {
+  var clips = document.querySelectorAll('video.clip');
+  if (!clips.length) return;
+  var stil = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (stil || !('IntersectionObserver' in window)) { clips.forEach(function (v) { v.controls = true; }); return; }
+  var io = new IntersectionObserver(function (items) {
+    items.forEach(function (it) {
+      var v = it.target;
+      if (it.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }, { threshold: 0.4 });
+  clips.forEach(function (v) { io.observe(v); });
+})();
