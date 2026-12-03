@@ -427,3 +427,16 @@ body.bar-open .bar-overlay{display:block}
 .kopieer:hover{border-color:var(--groen);background:#fff}
 
 .na-lijst{margin-top:18px}
+
+/* Gsm: foto meteen onder de titel, zodat je de bar direct ziet */
+@media (max-width:700px){
+  .hero .wrap{gap:18px}
+  .hero-tekst{display:contents}
+  .hero-tekst>*{order:3;flex:1 1 100%}
+  .hero-tekst>.boventitel,.hero-tekst>h1{order:1}
+  .hero-foto{order:2;flex:1 1 100%}
+  .hero-foto img,.hero-foto img.hero-hoog{height:340px}
+  .hero-foto img.vol{height:340px;aspect-ratio:auto}
+  .hero-label{font-size:13px;padding:9px 12px;left:12px;bottom:12px}
+}
+.tekst p+p{margin-top:10px}
