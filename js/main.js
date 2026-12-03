@@ -459,6 +459,10 @@ function initOfferte() {
 }
 
 /* ===== Drankcalculator ===== */
+function tegel(getal, eenheid, uitleg) {
+  return '<div class="tegel"><b>' + getal + '</b><span>' + eenheid + '</span><small>' + uitleg + '</small></div>';
+}
+function komma(x) { return x.toFixed(1).replace('.', ','); }
 function initCalculators() {
   document.querySelectorAll('.calc').forEach(function (c) {
     if (c.dataset.soort === 'trouw') { initTrouwCalc(c); return; }
@@ -471,21 +475,18 @@ function initCalculators() {
       var soort = c.dataset.soort, g = +c.querySelector('input[type=number]').value, p = +sel.value,
           marge = c.querySelector('input[type=checkbox]').checked, uit = c.querySelector('.resultaat');
       if (!g) { uit.style.display = 'block'; uit.textContent = 'Vul het aantal gasten in.'; return; }
-      var glazen = g * p; if (marge) glazen *= 1.1;
-      var html = 'Totaal: <strong>' + Math.ceil(glazen) + '</strong> glazen<br>', knopTekst, barWaarde;
+      var glazen = Math.ceil(g * p * (marge ? 1.1 : 1)), tegels = [tegel(glazen, 'glazen', 'in totaal')], knopTekst, barWaarde;
       if (soort === 'champagne') {
         var l = glazen * 0.12;
-        html += 'Champagne: <strong>' + l.toFixed(1).replace('.', ',') + ' L</strong> (' + Math.ceil(l / 0.75) + ' flessen van 75 cl)';
+        var cfl = Math.ceil(l / 0.75); tegels.push(tegel(cfl, 'flessen', 'champagne (75 cl)'), tegel(Math.ceil(cfl / 6), 'dozen', 'van 6 flessen'), tegel(komma(l), 'liter', 'champagne'));
         knopTekst = 'Vraag je Champagne bar aan'; barWaarde = 'Champagne bar cart';
       } else {
         var L = glazen * 0.18, likeur = L * 2 / 6, pros = L * 3 / 6, water = L / 6;
         var naam = soort === 'aperol' ? 'Aperol' : 'Limoncello';
-        html += naam + ': ' + likeur.toFixed(1).replace('.', ',') + ' L (' + Math.ceil(likeur / 0.7) + ' flessen van 70 cl)<br>' +
-          'Prosecco: ' + pros.toFixed(1).replace('.', ',') + ' L (' + Math.ceil(pros / 0.75) + ' flessen van 75 cl)<br>' +
-          'Spuitwater: ' + water.toFixed(1).replace('.', ',') + ' L';
+        tegels.push(tegel(Math.ceil(likeur / 0.7), 'flessen', naam + ' (70 cl)'), tegel(Math.ceil(pros / 0.75), 'flessen', 'prosecco (75 cl)'), tegel(komma(water), 'liter', 'spuitwater'));
         knopTekst = 'Vraag je ' + naam + ' bar aan'; barWaarde = naam + ' bar cart';
       }
-      uit.innerHTML = '<div class="res-tekst">' + html + '</div><a class="knop knop--groen" href="/?bar=' + encodeURIComponent(barWaarde) + '#formulier">' + knopTekst + '</a>';
+      uit.innerHTML = '<div class="tegels">' + tegels.join('') + '</div><a class="knop knop--groen" href="/?bar=' + encodeURIComponent(barWaarde) + '#formulier">' + knopTekst + '</a>';
       uit.style.display = ''; uit.classList.add('zichtbaar');
       meet('calculator_calculate', { calculator: soort });
     });
@@ -505,18 +506,17 @@ function initTrouwCalc(c) {
     var bubbelsL = g * pp * 0.12 * f, schaal = pp / 2;
     var sapL = g * 0.09 * schaal * f, waterL = g * 0.105 * schaal * f;
     var fles = function (l, inhoud) { return Math.max(1, Math.ceil(l / inhoud)); };
-    var fl = function (n) { return '<strong>' + n + (n === 1 ? ' fles' : ' flessen') + '</strong>'; };
     var per6 = function (n) { return Math.ceil(n / 6) * 6; };
     var bubbels = fles(bubbelsL, 0.75);
     var flutes = per6(g * (1.2 + Math.max(0, u - 2) * 0.2)), waterglazen = per6(g * 0.4);
-    var html = 'Bubbels (cava, prosecco of champagne): <strong>' + bubbels + ' flessen</strong> van 75 cl (' + Math.ceil(bubbels / 6) + ' dozen van 6)<br>' +
-      'Fruitsap: ' + fl(fles(sapL, 1.5)) + ' van 1,5 L<br>' +
-      'Plat water: ' + fl(fles(waterL * 0.75, 1.5)) + ' van 1,5 L<br>' +
-      'Bruiswater: ' + fl(fles(waterL * 0.25, 1.5)) + ' van 1,5 L<br>' +
-      'Glazen: <strong>' + flutes + ' flûtes</strong> (bubbels en fruitsap) en <strong>' + waterglazen + ' waterglazen</strong>' +
-      '<br><span class="klein">Tip: vraag je drankleverancier of je ongeopende flessen mag terugbrengen.</span>' +
+    var bfl = function (n) { return n === 1 ? 'fles' : 'flessen'; }, sap = fles(sapL, 1.5), plat = fles(waterL * 0.75, 1.5), bruis = fles(waterL * 0.25, 1.5);
+    uit.innerHTML = '<div class="tegels">' +
+      tegel(bubbels, 'flessen', 'bubbels (75 cl), ' + Math.ceil(bubbels / 6) + ' dozen') +
+      tegel(sap, bfl(sap), 'fruitsap (1,5 L)') + tegel(plat, bfl(plat), 'plat water (1,5 L)') + tegel(bruis, bfl(bruis), 'bruiswater (1,5 L)') +
+      tegel(flutes, 'flûtes', 'bubbels en fruitsap') + tegel(waterglazen, 'glazen', 'voor water') + '</div>' +
+      '<p class="klein">Tip: vraag je drankleverancier of je ongeopende flessen mag terugbrengen.</p>' +
       '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Trouwreceptie met bediening') + '#formulier">Vraag je offerte op maat aan</a>';
-    uit.innerHTML = html; uit.style.display = 'block';
+    uit.style.display = ''; uit.classList.add('zichtbaar');
     meet('calculator_calculate', { calculator: 'trouw' });
   });
 }

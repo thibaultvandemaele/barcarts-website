@@ -57,37 +57,30 @@
     <div class="calcs">
       <div class="calc" data-soort="trouw">
   <h3>Receptie na de trouw</h3>
-  <label for="g-trouw">Aantal gasten</label><input type="number" id="g-trouw" min="1" value="80" inputmode="numeric">
-  <label for="d-trouw">Duur van de receptie</label><select id="d-trouw"><option value="0.5">½ uur</option><option value="1" selected>1 uur</option><option value="1.5">1½ uur</option><option value="2">2 uur</option><option value="2.5">2½ uur</option><option value="3">3 uur</option></select>
+  <div class="velden"><div class="veld"><label for="g-trouw">Gasten</label><input type="number" id="g-trouw" min="1" value="80" inputmode="numeric"></div><div class="veld"><label for="d-trouw">Duur receptie</label><select id="d-trouw"><option value="0.5">½ uur</option><option value="1" selected>1 uur</option><option value="1.5">1½ uur</option><option value="2">2 uur</option><option value="2.5">2½ uur</option><option value="3">3 uur</option></select></div></div>
   <p class="klein">Voor een receptie aan de kerk of het gemeentehuis met bubbels, fruitsap en water. Gebaseerd op het echte verbruik bij onze trouwrecepties, met marge.</p>
-  <button type="button" class="knop knop--groen">Bereken</button>
+  <div class="calc-acties"><button type="button" class="knop knop--groen">Bereken</button></div>
   <div class="resultaat" aria-live="polite"></div>
 </div>
       <div class="calc" data-soort="champagne">
   <h3>Champagne</h3>
-  <label for="g-champagne">Aantal gasten</label><input type="number" id="g-champagne" min="1" value="60" inputmode="numeric">
-  <label for="p-champagne">Glazen per persoon</label><select id="p-champagne"></select>
+  <div class="velden"><div class="veld"><label for="g-champagne">Gasten</label><input type="number" id="g-champagne" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-champagne">Glazen p.p.</label><select id="p-champagne"></select></div></div>
   <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 120 ml per glas.</p>
-  <label class="marge"><input type="checkbox"> +10% veiligheidsmarge</label>
-  <button type="button" class="knop knop--groen">Bereken</button>
+  <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
   <div class="resultaat" aria-live="polite"></div>
 </div>
       <div class="calc" data-soort="aperol">
   <h3>Aperol Spritz</h3>
-  <label for="g-aperol">Aantal gasten</label><input type="number" id="g-aperol" min="1" value="60" inputmode="numeric">
-  <label for="p-aperol">Glazen per persoon</label><select id="p-aperol"></select>
+  <div class="velden"><div class="veld"><label for="g-aperol">Gasten</label><input type="number" id="g-aperol" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-aperol">Glazen p.p.</label><select id="p-aperol"></select></div></div>
   <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 180 ml per glas.<br>Verhouding: 3 delen prosecco, 2 delen Aperol, 1 deel spuitwater.</p>
-  <label class="marge"><input type="checkbox"> +10% veiligheidsmarge</label>
-  <button type="button" class="knop knop--groen">Bereken</button>
+  <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
   <div class="resultaat" aria-live="polite"></div>
 </div>
       <div class="calc" data-soort="limoncello">
   <h3>Limoncello Spritz</h3>
-  <label for="g-limoncello">Aantal gasten</label><input type="number" id="g-limoncello" min="1" value="60" inputmode="numeric">
-  <label for="p-limoncello">Glazen per persoon</label><select id="p-limoncello"></select>
+  <div class="velden"><div class="veld"><label for="g-limoncello">Gasten</label><input type="number" id="g-limoncello" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-limoncello">Glazen p.p.</label><select id="p-limoncello"></select></div></div>
   <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 180 ml per glas.<br>Verhouding: 3 delen prosecco, 2 delen Limoncello, 1 deel spuitwater.</p>
-  <label class="marge"><input type="checkbox"> +10% veiligheidsmarge</label>
-  <button type="button" class="knop knop--groen">Bereken</button>
+  <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
   <div class="resultaat" aria-live="polite"></div>
 </div>
     </div>
