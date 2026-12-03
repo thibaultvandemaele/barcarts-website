@@ -357,3 +357,7 @@ body.bar-open .bar-overlay{display:block}
 @media (min-width:961px){.menu a,.logo small{white-space:nowrap}}
 @media (min-width:961px) and (max-width:1240px){.menu{gap:16px}.menu a{font-size:14px}.menu a.knop{padding-left:16px;padding-right:16px}}
 @media (min-width:961px) and (max-width:1080px){.logo b{font-size:24px}.menu{gap:12px}.menu a{font-size:13.5px}}
+/* Logo als afbeelding (lettertype The Seasons) */
+.logo img.logo-beeld{width:auto;height:56px}
+.footer .logo img.logo-beeld{height:64px}
+@media (min-width:961px) and (max-width:1080px){.logo img.logo-beeld{height:46px}}
