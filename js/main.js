@@ -604,3 +604,13 @@ function initVoorNa() {
   }, { threshold: 0.4 });
   clips.forEach(function (v) { io.observe(v); });
 })();
+
+/* ===== Drankcalculatorpagina: één calculator tegelijk open ===== */
+(function () {
+  var items = document.querySelectorAll('.calc-item');
+  items.forEach(function (d) {
+    d.addEventListener('toggle', function () {
+      if (d.open) items.forEach(function (o) { if (o !== d) o.open = false; });
+    });
+  });
+})();

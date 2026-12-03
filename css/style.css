@@ -358,9 +358,9 @@ body.bar-open .bar-overlay{display:block}
 @media (min-width:961px) and (max-width:1240px){.menu{gap:16px}.menu a{font-size:14px}.menu a.knop{padding-left:16px;padding-right:16px}}
 @media (min-width:961px) and (max-width:1080px){.logo b{font-size:24px}.menu{gap:12px}.menu a{font-size:13.5px}}
 /* Logo als afbeelding (lettertype The Seasons) */
-.logo img.logo-beeld{width:auto;height:56px}
-.footer .logo img.logo-beeld{height:64px}
-@media (min-width:961px) and (max-width:1080px){.logo img.logo-beeld{height:46px}}
+.logo img.logo-beeld{width:auto;height:48px}
+.footer .logo img.logo-beeld{height:88px}
+@media (min-width:961px) and (max-width:1080px){.logo img.logo-beeld{height:40px}}
 /* Filmpjes */
 .clips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:900px;margin:0 auto 26px}
 .clip{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:16px;background:var(--mint);display:block}
@@ -405,3 +405,21 @@ body.bar-open .bar-overlay{display:block}
 .flex-fotos img{height:auto!important;aspect-ratio:auto;border-radius:16px}
 .veld label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .velden{align-items:end}
+.hero-foto img.hero-hoog{height:640px;object-position:50% 40%}
+@media (max-width:700px){.hero-foto img.hero-hoog{height:480px}}
+.hero-foto img.vol,.twee img.vol{aspect-ratio:auto}
+.flex-prijs{margin-top:16px;font-size:18px;color:var(--groen-diep)}
+.flex-prijs strong{font-family:var(--serif);font-size:30px}
+.calc h3::before{display:none}
+/* Drankcalculatorpagina: uitklapbare lijst */
+.calcs--lijst{display:flex;flex-direction:column;gap:12px;max-width:900px;margin:0 auto}
+.calc-item{background:#fff;border-radius:var(--radius);border:1px solid #e4ebe5;box-shadow:0 10px 30px rgba(6,61,34,.06);overflow:hidden}
+.calc-item summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;flex-direction:column;gap:2px;position:relative}
+.calc-item summary::-webkit-details-marker{display:none}
+.calc-item summary span{font-family:var(--serif);font-size:26px;font-weight:600;color:var(--groen-diep)}
+.calc-item summary small{color:var(--grijs);font-size:14px}
+.calc-item summary::after{content:"+";position:absolute;right:22px;top:50%;transform:translateY(-50%);font-size:28px;color:var(--groen);line-height:1}
+.calc-item[open] summary::after{content:"\2212"}
+.calc-item .calc{box-shadow:none;border:0;border-top:1px solid #eef2ee;border-radius:0}
+.calc-item .calc>h3{display:none}
+.calcs--lijst .calc>.resultaat{grid-row:1/span 3}

@@ -32,7 +32,7 @@
 <a class="skip" href="#inhoud">Naar de inhoud</a>
 <header class="header">
   <div class="wrap">
-    <a class="logo" href="/" aria-label="barcarts.be, naar de startpagina"><img class="logo-beeld" src="/img/logo-horizontaal.png" alt="barcarts.be, celebrate in style" width="153" height="48"></a>
+    <a class="logo" href="/" aria-label="barcarts.be, naar de startpagina"><img class="logo-beeld" src="/img/logo-kop.png" alt="barcarts.be" width="197" height="48"></a>
     <button class="menu-knop" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
       <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -54,35 +54,43 @@
   <div class="wrap">
     <div class="kop"><p class="boventitel">Drankcalculator</p><h1 id="calc-titel" style="font-size:clamp(38px,5vw,60px)">Hoeveel drank heb je nodig?</h1>
       <p class="intro">Een snelle richtlijn voor de receptie na jullie trouw, Champagne, Aperol Spritz en Limoncello Spritz.</p></div>
-    <div class="calcs">
-      <div class="calc" data-soort="trouw">
-  <h3>Receptie na de trouw</h3>
-  <div class="velden"><div class="veld"><label for="g-trouw">Gasten</label><input type="number" id="g-trouw" min="1" value="80" inputmode="numeric"></div><div class="veld"><label for="d-trouw">Duur receptie</label><select id="d-trouw"><option value="0.5">½ uur</option><option value="1" selected>1 uur</option><option value="1.5">1½ uur</option><option value="2">2 uur</option><option value="2.5">2½ uur</option><option value="3">3 uur</option></select></div></div>
-  <p class="klein">Voor een receptie aan de kerk of het gemeentehuis met bubbels, fruitsap en water. Gebaseerd op het echte verbruik bij onze trouwrecepties, met marge.</p>
-  <div class="calc-acties"><button type="button" class="knop knop--groen">Bereken</button></div>
-  <div class="resultaat" aria-live="polite"></div>
-</div>
-      <div class="calc" data-soort="champagne">
-  <h3>Champagne</h3>
-  <div class="velden"><div class="veld"><label for="g-champagne">Gasten</label><input type="number" id="g-champagne" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-champagne">Glazen p.p.</label><select id="p-champagne"></select></div></div>
-  <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 120 ml per glas.</p>
-  <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
-  <div class="resultaat" aria-live="polite"></div>
-</div>
-      <div class="calc" data-soort="aperol">
+    <div class="calcs calcs--naast calcs--lijst">
+<details class="calc-item" open><summary><span>Aperol Spritz</span><small>Prosecco, Aperol en spuitwater</small></summary>
+<div class="calc" data-soort="aperol">
   <h3>Aperol Spritz</h3>
   <div class="velden"><div class="veld"><label for="g-aperol">Gasten</label><input type="number" id="g-aperol" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-aperol">Glazen p.p.</label><select id="p-aperol"></select></div></div>
   <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 180 ml per glas.<br>Verhouding: 3 delen prosecco, 2 delen Aperol, 1 deel spuitwater.</p>
   <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
-  <div class="resultaat" aria-live="polite"></div>
+  <div class="resultaat" aria-live="polite"><p class="klein">Vul het aantal gasten in en klik op Bereken. Je resultaat verschijnt hier.</p></div>
 </div>
-      <div class="calc" data-soort="limoncello">
+</details>
+<details class="calc-item"><summary><span>Champagne</span><small>Flessen en glazen voor je feest</small></summary>
+<div class="calc" data-soort="champagne">
+  <h3>Champagne</h3>
+  <div class="velden"><div class="veld"><label for="g-champagne">Gasten</label><input type="number" id="g-champagne" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-champagne">Glazen p.p.</label><select id="p-champagne"></select></div></div>
+  <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 120 ml per glas.</p>
+  <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
+  <div class="resultaat" aria-live="polite"><p class="klein">Vul het aantal gasten in en klik op Bereken. Je resultaat verschijnt hier.</p></div>
+</div>
+</details>
+<details class="calc-item"><summary><span>Limoncello Spritz</span><small>Prosecco, Limoncello en spuitwater</small></summary>
+<div class="calc" data-soort="limoncello">
   <h3>Limoncello Spritz</h3>
   <div class="velden"><div class="veld"><label for="g-limoncello">Gasten</label><input type="number" id="g-limoncello" min="1" value="60" inputmode="numeric"></div><div class="veld"><label for="p-limoncello">Glazen p.p.</label><select id="p-limoncello"></select></div></div>
   <p class="klein">Gemiddeld 2,5 glazen per persoon voor 1,5 uur. Berekend op ± 180 ml per glas.<br>Verhouding: 3 delen prosecco, 2 delen Limoncello, 1 deel spuitwater.</p>
   <div class="calc-acties"><label class="marge"><input type="checkbox"> +10% marge</label><button type="button" class="knop knop--groen">Bereken</button></div>
-  <div class="resultaat" aria-live="polite"></div>
+  <div class="resultaat" aria-live="polite"><p class="klein">Vul het aantal gasten in en klik op Bereken. Je resultaat verschijnt hier.</p></div>
 </div>
+</details>
+<details class="calc-item"><summary><span>Receptie na de trouw</span><small>Bubbels, fruitsap en water aan de kerk of het gemeentehuis</small></summary>
+<div class="calc" data-soort="trouw">
+  <h3>Receptie na de trouw</h3>
+  <div class="velden"><div class="veld"><label for="g-trouw">Gasten</label><input type="number" id="g-trouw" min="1" value="80" inputmode="numeric"></div><div class="veld"><label for="d-trouw">Duur receptie</label><select id="d-trouw"><option value="0.5">½ uur</option><option value="1" selected>1 uur</option><option value="1.5">1½ uur</option><option value="2">2 uur</option><option value="2.5">2½ uur</option><option value="3">3 uur</option></select></div></div>
+  <p class="klein">Voor een receptie aan de kerk of het gemeentehuis met bubbels, fruitsap en water. Gebaseerd op het echte verbruik bij onze trouwrecepties, met marge.</p>
+  <div class="calc-acties"><button type="button" class="knop knop--groen">Bereken</button></div>
+  <div class="resultaat" aria-live="polite"><p class="klein">Vul het aantal gasten in en klik op Bereken. Je resultaat verschijnt hier.</p></div>
+</div>
+</details>
     </div>
     <p class="klein" style="margin-top:24px;text-align:center">Deze calculator geeft een richtlijn. barcarts.be verhuurt bar carts en voorziet geen drank. Het werkelijke verbruik kan verschillen.</p>
   </div>
@@ -96,7 +104,7 @@
 <footer class="footer">
   <div class="wrap">
     <div>
-      <a class="logo" href="/"><img class="logo-beeld" src="/img/logo-horizontaal.png" alt="barcarts.be, celebrate in style" width="153" height="48"></a>
+      <a class="logo" href="/"><img class="logo-beeld" src="/img/logo-horizontaal.png" alt="barcarts.be, celebrate in style" width="280" height="88"></a>
       <p style="margin-top:14px;max-width:300px">Mobiele bar carts voor je feest, winkel of bedrijfsevent. Beschikbaar in heel Vlaanderen.</p>
       <p style="margin-top:14px"><a href="https://www.instagram.com/barcarts.be/">Instagram</a> · <a href="https://www.facebook.com/profile.php?id=61580366323610">Facebook</a> · <a href="https://www.tiktok.com/@barcarts.be">TikTok</a> · <a href="https://www.pinterest.com/barcartsbe">Pinterest</a> · <a href="https://www.linkedin.com/company/barcartsbe">LinkedIn</a></p>
     </div>
