@@ -71,6 +71,19 @@
   </div>
 </section>
 
+<section class="klanten" aria-labelledby="klanten-titel">
+  <div class="wrap">
+    <p class="boventitel" id="klanten-titel">Onze bars stonden al bij</p>
+    <ul class="klanten-lijst">
+      <li><a href="https://www.cks-fashion.com" target="_blank" rel="noopener" data-meet="Klant CKS">CKS</a><span>Belgisch modelabel</span></li>
+      <li><b>June 21</b><span>Knokke</span></li>
+      <li><b>Atelier Palmier</b><span>Juwelen</span></li>
+      <li><a href="https://www.mania-k.be" target="_blank" rel="noopener" data-meet="Klant Mania-K">Mania-K</a><span>Roeselare</span></li>
+      <li><b>Jacques d&#x27;Orly</b><span>Tielt</span></li>
+    </ul>
+  </div>
+</section>
+
 <section class="sectie sectie--wit" id="voor-wie" aria-labelledby="voor-wie-titel">
   <div class="wrap">
     <div class="kop"><p class="boventitel">Voor wie</p><h2 id="voor-wie-titel">Een bar die opvalt, op elk event</h2>
@@ -97,7 +110,8 @@
       <div><p class="boventitel">Onze bar carts</p><h2 id="bars-titel">Kies je bar</h2>
         <p class="intro">Volledig aangekleed in een thema, of neutraal om zelf te stylen.</p></div>
     </div>
-    <div class="bars">
+  </div>
+  <div class="bars bars--vol">
     <article class="bar" id="aperol-bar">
       <div class="bar-media">
         <span class="bar-badge">Meest gevraagd</span><span class="bar-prijs">€289 / dag</span>
@@ -187,7 +201,33 @@
       </div>
     </article>
     </div>
+  <div class="wrap">
     <p class="specs">Elke bar: 1,20 m × 0,50 m × 2,20 m · glazen ophangen · twee uitneembare ijsemmers · opbergruimte · binnen en buiten</p>
+  </div>
+</section>
+
+<section class="sectie sectie--wit" id="welke-bar" aria-labelledby="quiz-titel">
+  <div class="wrap">
+    <div class="kop"><p class="boventitel">Twijfel je nog?</p><h2 id="quiz-titel">Welke bar past bij jouw feest?</h2>
+      <p class="intro">Drie vragen, tien seconden. Wij zeggen welke bar het wordt.</p></div>
+    <div class="quiz" data-quiz>
+      <fieldset class="quiz-vraag"><legend>1. Wat vier je?</legend>
+        <button type="button" data-v="event" data-a="trouw">Trouw of receptie</button>
+        <button type="button" data-v="event" data-a="feest">Tuinfeest of verjaardag</button>
+        <button type="button" data-v="event" data-a="zaak">Winkel of bedrijfsevent</button>
+        <button type="button" data-v="event" data-a="kerst">Kerstmarkt of eindejaar</button>
+      </fieldset>
+      <fieldset class="quiz-vraag"><legend>2. Wanneer?</legend>
+        <button type="button" data-v="seizoen" data-a="zomer">Lente of zomer</button>
+        <button type="button" data-v="seizoen" data-a="winter">Herfst of winter</button>
+      </fieldset>
+      <fieldset class="quiz-vraag"><legend>3. Wat schenk je?</legend>
+        <button type="button" data-v="drank" data-a="bubbels">Bubbels</button>
+        <button type="button" data-v="drank" data-a="spritz">Een spritz</button>
+        <button type="button" data-v="drank" data-a="eigen">Iets eigens: wijn, gin-tonic, mocktails</button>
+      </fieldset>
+      <div class="quiz-uitslag" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
@@ -345,6 +385,7 @@
             <option value="Winter bar cart">Winter bar cart (€289)</option>
             <option value="Limoncello bar cart">Limoncello bar cart (€289)</option>
             <option value="Flex Bar">Flex Bar (€250)</option>
+            <option value="Trouwreceptie met bediening">Trouwreceptie met bediening (prijs op maat)</option>
           </select>
           <div id="extra-opties"></div>
 
@@ -364,7 +405,7 @@
           <input type="datetime-local" id="end" name="end" required>
 
           <div id="totaal">Totaal: €0</div>
-          <p class="klein">Richtprijs. Transport is geschat op basis van het adres; je offerte kan nog licht afwijken.</p>
+          <p class="klein" id="richtprijs-uitleg">Richtprijs. Transport is geschat op basis van het adres; je offerte kan nog licht afwijken.</p>
           <div class="form-nav"><button type="button" class="knop knop--groen" data-volgende="2">Volgende</button></div>
         </div>
 

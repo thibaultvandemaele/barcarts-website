@@ -102,13 +102,15 @@ p{margin:0}
 .bar-tekst ul{margin:0;padding:12px 12px 12px 30px;background:var(--mint);border-radius:12px;font-size:15px;color:var(--inkt)}
 .bar-links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .bar-links a{font-weight:700;font-size:15px}
+.bars--vol{padding:0 24px}
+@media (max-width:699px){.bars--vol{padding:0 20px}}
 /* Bars: 2 uitgelicht bovenaan, 3 kleiner eronder */
 @media (min-width:1000px){
 .bars{grid-template-columns:repeat(6,1fr)}
 .bar{grid-column:span 2}
 .bar:nth-child(-n+2){grid-column:span 3}
-.bar:nth-child(-n+2) .bar-media{height:440px}
-.bar:nth-child(n+3) .bar-media{height:300px}
+.bar:nth-child(-n+2) .bar-media{height:clamp(440px,32vw,640px)}
+.bar:nth-child(n+3) .bar-media{height:clamp(300px,22vw,460px)}
 .bar:nth-child(n+3) .bar-tekst h3{font-size:27px}
 }
 @media (min-width:700px) and (max-width:999px){
@@ -293,3 +295,26 @@ behold-widget{display:block;min-height:360px}
 .cookiebalk .knop{min-height:44px;padding:10px 18px;font-size:15px}
 .snel-offerte{white-space:nowrap;width:max-content;max-width:calc(100vw - 110px)}
 .tekst{overflow-wrap:anywhere}@media (max-width:600px){.tekst{padding:22px}}
+
+/* Klanten */
+.klanten{padding:34px 0;border-bottom:1px solid #e6e9e2}
+.klanten .boventitel{text-align:center}
+.klanten-lijst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 48px}
+.klanten-lijst li{display:flex;flex-direction:column;align-items:center;text-align:center}
+.klanten-lijst a,.klanten-lijst b{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--groen-diep);text-decoration:none;line-height:1.2}
+.klanten-lijst a:hover{text-decoration:underline}
+.klanten-lijst span{font-size:13px;color:var(--grijs);margin-top:2px}
+/* Quiz */
+.quiz{max-width:820px;display:flex;flex-direction:column;gap:22px}
+.quiz-vraag{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
+.quiz-vraag legend{font-weight:700;color:var(--groen-diep);margin-bottom:10px;font-size:16px}
+.quiz-vraag button{font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;border:1.5px solid #b9c5bd;background:#fff;color:var(--inkt);cursor:pointer;transition:background .15s,border-color .15s}
+.quiz-vraag button:hover{border-color:var(--groen)}
+.quiz-vraag button[aria-pressed="true"]{background:var(--groen);border-color:var(--groen);color:#fff}
+.quiz-uitslag:empty{display:none}
+.quiz-uitslag{display:flex;gap:22px;align-items:center;background:var(--mint);border-radius:var(--radius);padding:20px}
+.quiz-uitslag img{width:140px;height:180px;object-fit:cover;border-radius:14px;flex-shrink:0}
+.quiz-uitslag h3{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--groen-diep)}
+.quiz-uitslag p{margin:6px 0 14px;color:var(--inkt)}
+@media (max-width:560px){.quiz-uitslag{flex-direction:column;align-items:flex-start}.quiz-uitslag img{width:100%;height:220px}}
+.glazen-optie input,.glazen-optie select{width:100%}

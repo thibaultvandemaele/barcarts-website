@@ -167,6 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initBrochure();
   initOfferte();
   initCalculators();
+  initQuiz();
 });
 
 /* ===== Lightbox ===== */
@@ -250,7 +251,7 @@ function initBrochure() {
 function initOfferte() {
   var form = document.getElementById('offerte-form');
   if (!form) return;
-  var prijzen = { neutrale: 239, thema: 289, flexbar: 250 };
+  var prijzen = { neutrale: 239, thema: 289, flexbar: 250 }, TROUW = 'Trouwreceptie met bediening';
   var bar = document.getElementById('barcart'), opties = document.getElementById('extra-opties'),
       totaal = document.getElementById('totaal'), totaalVeld = document.getElementById('total_price'),
       start = document.getElementById('start'), einde = document.getElementById('end');
@@ -266,6 +267,16 @@ function initOfferte() {
   function updateOpties() {
     opties.innerHTML = '';
     var k = bar.value, type = '';
+    if (k === TROUW) {
+      opties.innerHTML = '<div class="glazen-optie">' +
+        '<label for="trouw_gasten" style="margin-top:0">Aantal gasten (ongeveer)</label>' +
+        '<input type="number" id="trouw_gasten" name="Aantal gasten" min="1" inputmode="numeric" required placeholder="bv. 80">' +
+        '<label for="trouw_bar">Welke bar?</label><select id="trouw_bar" name="Gewenste bar (trouwreceptie)">' +
+        '<option value="Champagne bar">Champagne bar</option><option value="Aperol bar">Aperol bar</option>' +
+        '<option value="Neutrale bar">Neutrale bar</option><option value="Nog niet zeker">Nog niet zeker</option></select>' +
+        '<p class="klein">Bar, bediening, glazen, koelbox en transport zitten in één offerte op maat.</p></div>';
+      bereken(); return;
+    }
     if (k.indexOf('Aperol') > -1) type = 'Aperol';
     if (k.indexOf('Limoncello') > -1) type = 'Limoncello';
     if (k.indexOf('Champagne') > -1) type = 'Champagne';
@@ -320,7 +331,15 @@ function initOfferte() {
   });
 
   function bereken() {
+    var uitleg = document.getElementById('richtprijs-uitleg');
+    if (uitleg) uitleg.style.display = bar.value === TROUW ? 'none' : '';
     if (!bar.value) { totaal.textContent = 'Totaal: €0'; totaalVeld.value = ''; if (transportVeld) transportVeld.value = ''; return; }
+    if (bar.value === TROUW) {
+      totaal.innerHTML = 'Prijs op maat<span class="totaal-detail">Je ontvangt een offerte volgens het aantal gasten, de duur en de locatie.</span>';
+      totaalVeld.value = 'Prijs op maat (trouwreceptie met bediening)';
+      if (transportVeld) transportVeld.value = afstand !== null ? '±' + afstand + ' km enkel (prijs op maat)' : '';
+      return;
+    }
     var basis = bar.value.indexOf('Neutrale') > -1 ? prijzen.neutrale : bar.value === 'Flex Bar' ? prijzen.flexbar : prijzen.thema;
     var g = document.getElementById('aantal_glazen'), glazen = g ? parseInt(g.value, 10) || 0 : 0;
     var perDag = basis + Math.floor(glazen / 6) * 5;
@@ -481,10 +500,10 @@ function initCalculators() {
 function initTrouwCalc(c) {
   c.querySelector('.knop').addEventListener('click', function () {
     var g = +c.querySelector('input[type=number]').value, uit = c.querySelector('.resultaat'),
-        sels = c.querySelectorAll('select'), u = +sels[0].value, warm = +sels[1].value;
+        u = +c.querySelector('select').value;
     if (!g) { uit.style.display = 'block'; uit.textContent = 'Vul het aantal gasten in.'; return; }
     // glazen bubbels per persoon: 1,2 in het eerste uur, daarna 0,8 per uur
-    var pp = u <= 1 ? 0.6 + 0.6 * u : 1.2 + 0.8 * (u - 1), f = warm * 1.1; // incl. 10% marge
+    var pp = u <= 1 ? 0.6 + 0.6 * u : 1.2 + 0.8 * (u - 1), f = 1.2; // marge: 10% + 10% voor namiddag/warm weer
     var bubbelsL = g * pp * 0.12 * f, schaal = pp / 2;
     var sapL = g * 0.09 * schaal * f, waterL = g * 0.105 * schaal * f;
     var fles = function (l, inhoud) { return Math.max(1, Math.ceil(l / inhoud)); };
@@ -498,8 +517,50 @@ function initTrouwCalc(c) {
       'Bruiswater: ' + fl(fles(waterL * 0.25, 1.5)) + ' van 1,5 L<br>' +
       'Glazen: <strong>' + flutes + ' flûtes</strong> (bubbels en fruitsap) en <strong>' + waterglazen + ' waterglazen</strong>' +
       '<br><span class="klein">Tip: vraag je drankleverancier of je ongeopende flessen mag terugbrengen.</span>' +
-      '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Champagne bar cart') + '#formulier">Vraag je offerte op maat aan</a>';
+      '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Trouwreceptie met bediening') + '#formulier">Vraag je offerte op maat aan</a>';
     uit.innerHTML = html; uit.style.display = 'block';
     meet('calculator_calculate', { calculator: 'trouw' });
   });
+}
+
+/* ===== Quiz: welke bar past bij jouw feest? ===== */
+function initQuiz() {
+  var q = document.querySelector('[data-quiz]');
+  if (!q) return;
+  var bars = {
+    aperol: { naam: 'Aperol Bar', waarde: 'Aperol bar cart', anker: '#aperol-bar', img: '/img/aperol-bar-feest-klein.jpg', waarom: 'Zomerse sfeer, oranje glazen en een neon die iedereen op de foto wil.' },
+    champagne: { naam: 'Champagne Bar', waarde: 'Champagne bar cart', anker: '#champagne-bar', img: '/img/champagne-bar-receptie-buiten-klein.jpg', waarom: 'Chic en tijdloos. Bubbels en een "press for champagne"-knop maken elk moment feestelijk.' },
+    limoncello: { naam: 'Limoncello Spritz Bar', waarde: 'Limoncello bar cart', anker: '#limoncello-spritz-bar', img: 'https://i.imgur.com/z61Nm6I.jpeg', waarom: 'Fris, origineel en net iets anders dan wat je gasten verwachten.' },
+    winter: { naam: 'Winter Bar', waarde: 'Winter bar cart', anker: '#winter-bar', img: 'https://i.imgur.com/ZlU5ASq.jpeg', waarom: 'Lichtjes, slingers en BAR-letters: gezellig voor glühwein of warme chocomelk.' },
+    neutrale: { naam: 'Neutrale Bar', waarde: 'Neutrale bar cart', anker: '#neutrale-bar', img: 'https://i.imgur.com/MmT3DK3.jpeg', waarom: 'Een stijlvolle basis die je zelf aankleedt, met een drankdispenser voor je eigen cocktail of mocktail.' }
+  };
+  var score = {
+    event: { trouw: { champagne: 3, neutrale: 1 }, feest: { aperol: 3, limoncello: 2 }, zaak: { champagne: 3, neutrale: 1 }, kerst: { winter: 4 } },
+    seizoen: { zomer: { aperol: 1, limoncello: 1 }, winter: { winter: 2, aperol: -1, limoncello: -1 } },
+    drank: { bubbels: { champagne: 3 }, spritz: { aperol: 3, limoncello: 2 }, eigen: { neutrale: 4 } }
+  };
+  var keuze = {}, uit = q.querySelector('.quiz-uitslag');
+  q.querySelectorAll('button[data-v]').forEach(function (b) {
+    b.setAttribute('aria-pressed', 'false');
+    b.addEventListener('click', function () {
+      q.querySelectorAll('button[data-v="' + b.dataset.v + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      keuze[b.dataset.v] = b.dataset.a;
+      if (keuze.event && keuze.seizoen && keuze.drank) toon();
+    });
+  });
+  function toon() {
+    var punten = { aperol: 0, champagne: 0, limoncello: 0, winter: 0, neutrale: 0 };
+    ['event', 'seizoen', 'drank'].forEach(function (v) {
+      var s = score[v][keuze[v]]; for (var k in s) punten[k] += s[k];
+    });
+    var beste = 'aperol';
+    ['champagne', 'limoncello', 'winter', 'neutrale'].forEach(function (k) { if (punten[k] > punten[beste]) beste = k; });
+    var b = bars[beste], trouw = keuze.event === 'trouw';
+    var knop = trouw
+      ? '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Trouwreceptie met bediening') + '#formulier">Vraag je offerte op maat aan</a>'
+      : '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent(b.waarde) + '#formulier" data-kies-bar="' + b.waarde + '">Vraag offerte voor de ' + b.naam + '</a>';
+    uit.innerHTML = '<img src="' + b.img + '" alt="' + b.naam + '" loading="lazy"><div><p class="boventitel" style="margin:0 0 4px">Jouw bar</p><h3>' + b.naam + '</h3><p>' + b.waarom +
+      (trouw ? ' Voor een receptie na de trouw kan je er bediening bij nemen.' : '') + '</p>' + knop + ' <a href="' + b.anker + '" style="font-weight:700;margin-left:10px">Bekijk de bar</a></div>';
+    meet('quiz_uitslag', { bar: beste });
+  }
 }
