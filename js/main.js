@@ -578,6 +578,19 @@ function initBarPopup() {
 
 /* ===== Voor/na-schuifbalk ===== */
 function initVoorNa() {
+  document.querySelectorAll('.voorna-tabs').forEach(function (t) {
+    var v = t.nextElementSibling, knoppen = t.querySelectorAll('button');
+    knoppen.forEach(function (b) {
+      b.addEventListener('click', function () {
+        knoppen.forEach(function (x) { x.classList.toggle('actief', x === b); });
+        v.style.setProperty('--ar', b.dataset.ar); v.style.setProperty('--pos', '20%'); v.querySelector('input').value = 20;
+        var m = v.querySelector('.voorna-met'), z = v.querySelector('.voorna-zonder');
+        m.src = b.dataset.met; m.alt = 'De ' + b.dataset.alt + ' met bar';
+        z.src = b.dataset.zonder; z.alt = 'De ' + b.dataset.alt + ' zonder bar';
+        meet('voorna_tab', { voorbeeld: b.textContent });
+      });
+    });
+  });
   document.querySelectorAll('.voorna').forEach(function (v) {
     var r = v.querySelector('input'), eerste = true;
     r.addEventListener('input', function () {

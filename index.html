@@ -217,14 +217,19 @@
   <div class="wrap">
     <div class="kop" style="text-align:center"><p class="boventitel">Voor en na</p><h2 id="voorna-titel">Wat een bar doet met je ruimte</h2>
       <p class="intro" style="margin-left:auto;margin-right:auto">Sleep de lijn en zie het verschil.</p></div>
-    <div class="voorna">
-      <img src="/img/champagne-bar-winkel-opening.jpg" alt="Kledingwinkel met de Champagne bar aan de etalage" loading="lazy" width="900" height="1048">
-      <div class="voorna-voor"><img src="/img/winkel-zonder-bar.jpg" alt="Dezelfde kledingwinkel zonder bar" loading="lazy" width="900" height="1048"></div>
-      <input type="range" min="0" max="100" value="50" aria-label="Schuif tussen zonder bar en met bar">
+    <div class="voorna-tabs" role="group" aria-label="Kies een voorbeeld">
+      <button type="button" class="actief" data-met="/img/champagne-bar-winkel-opening.jpg" data-zonder="/img/winkel-zonder-bar.jpg" data-ar="0.8588" data-alt="kledingwinkel">Kledingwinkel</button>
+      <button type="button" data-met="/img/voorna-jacques-dorly-met.jpg" data-zonder="/img/voorna-jacques-dorly-zonder.jpg" data-ar="0.5629" data-alt="boetiek Créations Jacques d'Orly">Boetiek</button>
+      <button type="button" data-met="/img/voorna-enes-met.jpg" data-zonder="/img/voorna-enes-zonder.jpg" data-ar="0.6498" data-alt="winkelingang van ENES Antwerpen">Winkelingang</button>
+    </div>
+    <div class="voorna" style="--ar:0.8588;--pos:20%">
+      <img class="voorna-met" src="/img/champagne-bar-winkel-opening.jpg" alt="Kledingwinkel met de Champagne bar" loading="lazy">
+      <div class="voorna-voor"><img class="voorna-zonder" src="/img/winkel-zonder-bar.jpg" alt="Dezelfde kledingwinkel zonder bar" loading="lazy"></div>
+      <input type="range" min="0" max="100" value="20" aria-label="Schuif tussen zonder bar en met bar">
       <span class="voorna-lijn" aria-hidden="true"></span>
       <span class="voorna-label links" aria-hidden="true">Zonder bar</span><span class="voorna-label rechts" aria-hidden="true">Met bar</span>
     </div>
-    <p class="klein" style="text-align:center;margin-top:12px">De foto zonder bar is met AI bewerkt.</p>
+    <p class="klein" style="text-align:center;margin-top:12px">De foto's zonder bar zijn met AI bewerkt.</p>
   </div>
 </section>
 
