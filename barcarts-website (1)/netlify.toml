@@ -1,0 +1,16 @@
+# barcarts.be op Netlify
+[build]
+  publish = "."
+
+# www.barcarts.be is het hoofddomein: stel dat in bij Domain management (Set as primary domain).
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

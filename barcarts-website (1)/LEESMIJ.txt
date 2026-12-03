@@ -1,0 +1,22 @@
+barcarts.be - nieuwe website (Netlify)
+
+ONLINE ZETTEN
+1. Ga naar https://app.netlify.com/drop (gratis account aanmaken).
+2. Sleep deze HELE map in het venster. Je krijgt meteen een testadres (iets.netlify.app). Kijk alles na.
+3. Netlify: Site configuration > Domain management > Add a domain > www.barcarts.be.
+4. Bij Vimexx (DNS-beheer van barcarts.be) pas je ENKEL de records van de website aan zoals Netlify aangeeft
+   (meestal een CNAME voor www en een A-record voor barcarts.be).
+   NIET aankomen: de MX-, SPF- en DKIM-records (die zorgen dat je mail bij Zoho aankomt).
+5. Netlify zet zelf een gratis https-certificaat.
+
+NA DE OVERSTAP (SEO)
+- Google Search Console > Sitemaps > voeg "sitemap.xml" toe.
+- Kijk na of de link in je Google-bedrijfsprofiel naar https://www.barcarts.be/ gaat.
+
+GOOGLE ANALYTICS
+- Je meet-ID (G-3W32NPFW65) staat al in js/main.js.
+
+AANPASSEN
+- Teksten staan in de .html-bestanden (index.html = startpagina, elke map = een pagina).
+- Foto's staan in de map img.
+- Formulieren gaan via Formspree, zoals nu (zelfde formulieren, zelfde onderwerp in je mailbox).
