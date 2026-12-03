@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
   initBrochure();
   initOfferte();
   initCalculators();
-  initQuiz();
+  initSchenk();
 });
 
 /* ===== Lightbox ===== */
@@ -271,9 +271,6 @@ function initOfferte() {
       opties.innerHTML = '<div class="glazen-optie">' +
         '<label for="trouw_gasten" style="margin-top:0">Aantal gasten (ongeveer)</label>' +
         '<input type="number" id="trouw_gasten" name="Aantal gasten" min="1" inputmode="numeric" required placeholder="bv. 80">' +
-        '<label for="trouw_bar">Welke bar?</label><select id="trouw_bar" name="Gewenste bar (trouwreceptie)">' +
-        '<option value="Champagne bar">Champagne bar</option><option value="Aperol bar">Aperol bar</option>' +
-        '<option value="Neutrale bar">Neutrale bar</option><option value="Nog niet zeker">Nog niet zeker</option></select>' +
         '<p class="klein">Bar, bediening, glazen, koelbox en transport zitten in één offerte op maat.</p></div>';
       bereken(); return;
     }
@@ -523,44 +520,14 @@ function initTrouwCalc(c) {
   });
 }
 
-/* ===== Quiz: welke bar past bij jouw feest? ===== */
-function initQuiz() {
-  var q = document.querySelector('[data-quiz]');
-  if (!q) return;
-  var bars = {
-    aperol: { naam: 'Aperol Bar', waarde: 'Aperol bar cart', anker: '#aperol-bar', img: '/img/aperol-bar-feest-klein.jpg', waarom: 'Zomerse sfeer, oranje glazen en een neon die iedereen op de foto wil.' },
-    champagne: { naam: 'Champagne Bar', waarde: 'Champagne bar cart', anker: '#champagne-bar', img: '/img/champagne-bar-receptie-buiten-klein.jpg', waarom: 'Chic en tijdloos. Bubbels en een "press for champagne"-knop maken elk moment feestelijk.' },
-    limoncello: { naam: 'Limoncello Spritz Bar', waarde: 'Limoncello bar cart', anker: '#limoncello-spritz-bar', img: 'https://i.imgur.com/z61Nm6I.jpeg', waarom: 'Fris, origineel en net iets anders dan wat je gasten verwachten.' },
-    winter: { naam: 'Winter Bar', waarde: 'Winter bar cart', anker: '#winter-bar', img: 'https://i.imgur.com/ZlU5ASq.jpeg', waarom: 'Lichtjes, slingers en BAR-letters: gezellig voor glühwein of warme chocomelk.' },
-    neutrale: { naam: 'Neutrale Bar', waarde: 'Neutrale bar cart', anker: '#neutrale-bar', img: 'https://i.imgur.com/MmT3DK3.jpeg', waarom: 'Een stijlvolle basis die je zelf aankleedt, met een drankdispenser voor je eigen cocktail of mocktail.' }
-  };
-  var score = {
-    event: { trouw: { champagne: 3, neutrale: 1 }, feest: { aperol: 3, limoncello: 2 }, zaak: { champagne: 3, neutrale: 1 }, kerst: { winter: 4 } },
-    seizoen: { zomer: { aperol: 1, limoncello: 1 }, winter: { winter: 2, aperol: -1, limoncello: -1 } },
-    drank: { bubbels: { champagne: 3 }, spritz: { aperol: 3, limoncello: 2 }, eigen: { neutrale: 4 } }
-  };
-  var keuze = {}, uit = q.querySelector('.quiz-uitslag');
-  q.querySelectorAll('button[data-v]').forEach(function (b) {
-    b.setAttribute('aria-pressed', 'false');
-    b.addEventListener('click', function () {
-      q.querySelectorAll('button[data-v="' + b.dataset.v + '"]').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-      keuze[b.dataset.v] = b.dataset.a;
-      if (keuze.event && keuze.seizoen && keuze.drank) toon();
-    });
-  });
-  function toon() {
-    var punten = { aperol: 0, champagne: 0, limoncello: 0, winter: 0, neutrale: 0 };
-    ['event', 'seizoen', 'drank'].forEach(function (v) {
-      var s = score[v][keuze[v]]; for (var k in s) punten[k] += s[k];
-    });
-    var beste = 'aperol';
-    ['champagne', 'limoncello', 'winter', 'neutrale'].forEach(function (k) { if (punten[k] > punten[beste]) beste = k; });
-    var b = bars[beste], trouw = keuze.event === 'trouw';
-    var knop = trouw
-      ? '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent('Trouwreceptie met bediening') + '#formulier">Vraag je offerte op maat aan</a>'
-      : '<a class="knop knop--groen" href="/?bar=' + encodeURIComponent(b.waarde) + '#formulier" data-kies-bar="' + b.waarde + '">Vraag offerte voor de ' + b.naam + '</a>';
-    uit.innerHTML = '<img src="' + b.img + '" alt="' + b.naam + '" loading="lazy"><div><p class="boventitel" style="margin:0 0 4px">Jouw bar</p><h3>' + b.naam + '</h3><p>' + b.waarom +
-      (trouw ? ' Voor een receptie na de trouw kan je er bediening bij nemen.' : '') + '</p>' + knop + ' <a href="' + b.anker + '" style="font-weight:700;margin-left:10px">Bekijk de bar</a></div>';
-    meet('quiz_uitslag', { bar: beste });
-  }
+
+/* ===== Schenkend glas: start als het in beeld komt ===== */
+function initSchenk() {
+  var g = document.querySelector('.schenk-glas');
+  if (!g) return;
+  if (!('IntersectionObserver' in window)) { g.classList.add('speel'); return; }
+  var io = new IntersectionObserver(function (e) {
+    if (e[0].isIntersecting) { g.classList.add('speel'); io.disconnect(); }
+  }, { threshold: 0.5 });
+  io.observe(g);
 }

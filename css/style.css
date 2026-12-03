@@ -102,23 +102,7 @@ p{margin:0}
 .bar-tekst ul{margin:0;padding:12px 12px 12px 30px;background:var(--mint);border-radius:12px;font-size:15px;color:var(--inkt)}
 .bar-links{margin-top:auto;padding-top:8px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
 .bar-links a{font-weight:700;font-size:15px}
-.bars--vol{padding:0 24px}
-@media (max-width:699px){.bars--vol{padding:0 20px}}
-/* Bars: 2 uitgelicht bovenaan, 3 kleiner eronder */
-@media (min-width:1000px){
-.bars{grid-template-columns:repeat(6,1fr)}
-.bar{grid-column:span 2}
-.bar:nth-child(-n+2){grid-column:span 3}
-.bar:nth-child(-n+2) .bar-media{height:clamp(440px,32vw,640px)}
-.bar:nth-child(n+3) .bar-media{height:clamp(300px,22vw,460px)}
-.bar:nth-child(n+3) .bar-tekst h3{font-size:27px}
-}
-@media (min-width:700px) and (max-width:999px){
-.bars{grid-template-columns:repeat(2,1fr)}
-.bar:nth-child(5){grid-column:1/-1;flex-direction:row}
-.bar:nth-child(5) .bar-media{width:50%;height:auto;min-height:360px;flex-shrink:0}
-}
-@media (max-width:699px){.bars{grid-template-columns:1fr}}
+
 .specs{margin-top:28px;font-size:15px;color:var(--grijs)}
 
 /* Stappen */
@@ -296,25 +280,45 @@ behold-widget{display:block;min-height:360px}
 .snel-offerte{white-space:nowrap;width:max-content;max-width:calc(100vw - 110px)}
 .tekst{overflow-wrap:anywhere}@media (max-width:600px){.tekst{padding:22px}}
 
-/* Klanten */
-.klanten{padding:34px 0;border-bottom:1px solid #e6e9e2}
-.klanten .boventitel{text-align:center}
-.klanten-lijst{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px 48px}
-.klanten-lijst li{display:flex;flex-direction:column;align-items:center;text-align:center}
-.klanten-lijst a,.klanten-lijst b{font-family:var(--serif);font-size:clamp(22px,2.4vw,30px);font-weight:600;color:var(--groen-diep);text-decoration:none;line-height:1.2}
-.klanten-lijst a:hover{text-decoration:underline}
-.klanten-lijst span{font-size:13px;color:var(--grijs);margin-top:2px}
-/* Quiz */
-.quiz{max-width:820px;display:flex;flex-direction:column;gap:22px}
-.quiz-vraag{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:10px}
-.quiz-vraag legend{font-weight:700;color:var(--groen-diep);margin-bottom:10px;font-size:16px}
-.quiz-vraag button{font:inherit;font-size:15px;padding:11px 18px;border-radius:999px;border:1.5px solid #b9c5bd;background:#fff;color:var(--inkt);cursor:pointer;transition:background .15s,border-color .15s}
-.quiz-vraag button:hover{border-color:var(--groen)}
-.quiz-vraag button[aria-pressed="true"]{background:var(--groen);border-color:var(--groen);color:#fff}
-.quiz-uitslag:empty{display:none}
-.quiz-uitslag{display:flex;gap:22px;align-items:center;background:var(--mint);border-radius:var(--radius);padding:20px}
-.quiz-uitslag img{width:140px;height:180px;object-fit:cover;border-radius:14px;flex-shrink:0}
-.quiz-uitslag h3{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--groen-diep)}
-.quiz-uitslag p{margin:6px 0 14px;color:var(--inkt)}
-@media (max-width:560px){.quiz-uitslag{flex-direction:column;align-items:flex-start}.quiz-uitslag img{width:100%;height:220px}}
 .glazen-optie input,.glazen-optie select{width:100%}
+
+/* Bars: zoveel mogelijk naast elkaar over de volle breedte, rest gecentreerd eronder */
+.bars--vol{display:flex;flex-wrap:wrap;justify-content:center;gap:20px;padding:0 24px;max-width:1760px;margin:0 auto}
+.bars--vol .bar{flex:0 0 100%}
+.bars--vol .bar-media{height:340px}
+@media (min-width:560px){.bars--vol .bar{flex-basis:calc((100% - 20px)/2)}}
+@media (min-width:880px){.bars--vol .bar{flex-basis:calc((100% - 40px)/3)}}
+@media (min-width:1200px){.bars--vol .bar{flex-basis:calc((100% - 80px)/5)}.bars--vol .bar-media{height:clamp(300px,21vw,400px)}
+.bars--vol .bar-tekst{padding:20px}.bars--vol .bar-tekst h3{font-size:25px}.bars--vol .bar-tekst p,.bars--vol .bar-tekst ul{font-size:14.5px}}
+@media (max-width:559px){.bars--vol{padding:0 20px}}
+/* Klanten: bewegende band */
+.klanten{padding:30px 0 34px;border-bottom:1px solid #e6e9e2;overflow:hidden}
+.klanten .boventitel{text-align:center}
+.klanten-band{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.klanten-rij{list-style:none;margin:0;padding:0;display:flex;align-items:center;width:max-content;animation:zweef 32s linear infinite}
+.klanten-band:hover .klanten-rij{animation-play-state:paused}
+.klanten-rij li{padding:0 44px;display:flex;align-items:center;height:56px}
+.klanten-rij a,.klanten-rij span{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:600;color:var(--groen-diep);text-decoration:none;white-space:nowrap;opacity:.8;transition:opacity .2s}
+.klanten-rij a:hover{opacity:1;text-decoration:underline}
+.klanten-rij img{height:40px;width:auto;max-width:160px;object-fit:contain;filter:grayscale(1);opacity:.75;transition:filter .2s,opacity .2s}
+.klanten-rij a:hover img{filter:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.klanten-rij{animation:none;flex-wrap:wrap;justify-content:center;width:auto}.klanten-rij li[aria-hidden]{display:none}}
+/* Schenkend glas */
+.schenk-rij{display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
+.schenk-glas{width:200px;height:260px;flex-shrink:0}
+.schenk-glas .glas{fill:none;stroke:var(--groen-diep);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.schenk-glas .straal{stroke:var(--goud);stroke-width:4;stroke-linecap:round;stroke-dasharray:150;stroke-dashoffset:150}
+.schenk-glas .vloeistof{fill:var(--goud);transform:translateY(80px)}
+.schenk-glas .schuim{fill:#fff8d6;transform:translateY(80px)}
+.schenk-glas .bel{fill:#fff;opacity:0}
+.schenk-glas.speel .straal{animation:straal 3s ease-in-out forwards}
+.schenk-glas.speel .vloeistof,.schenk-glas.speel .schuim{animation:vul 2.4s .5s cubic-bezier(.3,.6,.4,1) forwards}
+.schenk-glas.speel .bel{animation:bel 2.2s 2.8s ease-in infinite}
+.schenk-glas.speel .b2{animation-delay:3.3s}.schenk-glas.speel .b3{animation-delay:3.7s}
+.schenk-glas.speel .b4{animation-delay:4.1s}.schenk-glas.speel .b5{animation-delay:3.1s}.schenk-glas.speel .b6{animation-delay:4.5s}
+@keyframes straal{0%{stroke-dashoffset:150}20%{stroke-dashoffset:0}80%{stroke-dashoffset:0}100%{stroke-dashoffset:-150}}
+@keyframes vul{to{transform:translateY(4px)}}
+@keyframes bel{0%{opacity:0;transform:translateY(0)}15%{opacity:.9}100%{opacity:0;transform:translateY(-48px)}}
+@media (prefers-reduced-motion:reduce){.schenk-glas .vloeistof,.schenk-glas .schuim{transform:translateY(4px)}.schenk-glas .straal{display:none}.schenk-glas.speel *{animation:none!important}}
+@media (max-width:700px){.schenk-rij{gap:20px;text-align:center}.schenk-glas{width:150px;height:195px}}
+.schenk .knop{margin-top:20px}
