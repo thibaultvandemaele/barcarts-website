@@ -440,3 +440,8 @@ body.bar-open .bar-overlay{display:block}
   .hero-label{font-size:13px;padding:9px 12px;left:12px;bottom:12px}
 }
 .tekst p+p{margin-top:10px}
+
+/* Ruimte voor de "Powered by Netlify"-badge rechtsonder (weg na overstap naar Cloudflare Pages) */
+.naar-boven{bottom:84px}
+.snel-offerte{bottom:80px}
+.cookiebalk{bottom:80px}
