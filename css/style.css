@@ -445,3 +445,16 @@ body.bar-open .bar-overlay{display:block}
 .naar-boven{bottom:84px}
 .snel-offerte{bottom:80px}
 .cookiebalk{bottom:80px}
+
+/* Gsm: bar-popup past volledig op het scherm */
+@media (max-width:700px){
+  .bar.open{max-height:calc(100dvh - 24px)}
+  .bar.open .bar-media{height:min(38dvh,330px)}
+  .bar.open .bar-tekst{padding:14px 18px 16px;gap:8px}
+  .bar.open .bar-tekst h3{font-size:25px;line-height:1.1}
+  .bar.open .bar-tekst p{font-size:14.5px;line-height:1.45}
+  .bar.open .bar-tekst ul{padding:8px 10px 8px 26px;font-size:14px}
+  .bar.open .bar-links{flex-wrap:nowrap;padding-top:2px;gap:14px}
+  .bar.open .bar-links .knop{padding:11px 16px;white-space:nowrap}
+  .bar.open .bar-links a:not(.knop){font-size:14px;line-height:1.25}
+}
